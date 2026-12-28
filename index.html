@@ -1,0 +1,19 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>Retro Voice</title></head>
+<body style="font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:40px">
+<h1>🧠 Retro</h1><p id="t"></p>
+<script>
+const q=new URLSearchParams(location.search);
+const text=q.get('text')||'سلام رفیق، من رتروام. صدام رو می شنوید؟';
+document.getElementById('t').textContent=text;
+function speak(){
+  try{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='fa-IR'; u.rate=0.95;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('fa'));
+    if(v)u.voice=v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+speechSynthesis.onvoiceschanged=speak;
+speak(); setInterval(speak,12000);
+</script></body></html>
